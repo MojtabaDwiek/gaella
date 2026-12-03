@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Gaella Stationary</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="storefront" id="storefront">
+    <header class="topbar">
+      <button class="plain-icon menu-button" type="button" aria-label="Open menu" data-menu>☰</button>
+      <button class="plain-icon back-button" type="button" aria-label="Back to home" data-back hidden>↶</button>
+      <a class="brand" href="#home" aria-label="Gaella Stationary home"><span>Gaella</span><span>Stationary</span></a>
+      <button class="plain-icon cart-button" type="button" aria-label="Open cart" data-open-cart>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/><path d="M10 10h8M14 7v6"/></svg>
+        <span class="badge" data-cart-count>0</span>
+      </button>
+    </header>
+
+    <main class="home-view" id="home" data-home-view>
+      <section class="home-hero">
+        <h1>Sustainable Tech Built<br>for Your Modern<br>Workspace</h1>
+        <div class="placeholder hero-placeholder" aria-label="Product image placeholder"></div>
+        <div class="dots" aria-label="Image 1 of 6"><i></i><i></i><i class="active"></i><i></i><i></i><i></i></div>
+        <button class="pill discover-button" type="button" data-show-product>Discover the Product</button>
+      </section>
+
+      <section class="benefits" aria-label="Product benefits">
+        <p><span class="benefit-icon">♙</span><strong>Premium Quality</strong></p>
+        <p><span class="benefit-icon shield">◈</span><strong>3 Years Warranty</strong></p>
+        <p><span class="benefit-icon">CE</span><strong>CE Certified</strong></p>
+      </section>
+
+      <section class="tree-callout">
+        <div class="placeholder tree-image" aria-label="Cedar tree image placeholder"></div>
+        <p>Your purchase directly<br>funds the planting of a<br><strong>Cedar tree</strong><br><span>♣</span></p>
+      </section>
+
+      <section class="discover-usb">
+        <h2><span>Discover</span> Gaella USB</h2>
+        <div class="usb-description">
+          <ul>
+            <li>Suitable for all devices; Type C and USB-A</li>
+            <li>Guaranteed Data Safety</li>
+            <li>High-Speed USB 3.0</li>
+            <li>Durable and Premium</li>
+            <li>Internationally CE Certified</li>
+            <li>Sustainable and Eco-Friendly</li>
+          </ul>
+          <div class="placeholder mini-placeholder"></div>
+          <div class="placeholder mini-placeholder second"></div>
+        </div>
+      </section>
+
+      <section class="perfect-for">
+        <div class="placeholder perfect-image"></div>
+        <div><h2><span>Perfect</span> For</h2><ul><li>Daily Use</li><li>Memorable gift</li><li>Professional &amp; Work Routine</li><li>Educational &amp; Academic Uses</li><li>Sustainability &amp; Eco Campaigns</li><li>Events and Occasions</li><li>......</li></ul></div>
+        <div class="placeholder perfect-image lower"></div>
+      </section>
+
+      <section class="brand-foundation">
+        <h2>Brand Foundation</h2>
+        <div class="placeholder foundation-image"></div>
+        <p>Gaella Stationery merges eco-friendly design with high-performance tech. We craft sustainable workspace tools that combine natural, biodegradable materials with reliable digital hardware to serve everyone, anywhere.</p>
+      </section>
+
+      <footer class="home-footer" id="contact">
+        <h2>CONTACT US<br>Gaella Stationery Studio</h2>
+        <section><h3>LOCATION</h3><p>♧ &nbsp; Beirut, Lebanon</p></section>
+        <section><h3>GET IN TOUCH</h3><p>✉ &nbsp; Email: info@gaellastationery.com</p><p>♧ &nbsp; Phone: +961 XX XXX XXX</p><p><span class="whatsapp-icon">◉</span> &nbsp; WhatsApp: +961 XX XXX XXX</p></section>
+        <section><h3>CONNECT WITH US</h3><p><span class="instagram-icon">◎</span> Instagram &nbsp; <span class="facebook-icon">f</span> Facebook &nbsp; <span class="linkedin-icon">in</span> LinkedIn</p></section>
+        <p class="copyright">© 2026 Gaella Stationery.<br>All Rights Reserved.</p>
+      </footer>
+    </main>
+
+    <main class="product-view" data-product-view hidden>
+      <section class="product-summary">
+        <h1 data-product-name></h1>
+        <p class="reviews">Reviews &nbsp; <span>★★★★★</span></p>
+        <div class="placeholder product-image" aria-label="Gaella bamboo USB product image placeholder"></div>
+        <div class="dots product-dots"><i></i><i class="active"></i><i></i><i></i></div>
+        <div class="price-row"><strong>Price: <span data-product-price></span></strong><small>FREE DELIVERY &nbsp;♧</small></div>
+        <div class="capacity-row"><strong>Capacity:</strong><button class="capacity-option selected" type="button" data-capacity="32">32 G</button><button class="capacity-option sold-out" type="button" disabled aria-label="64 GB out of stock">64 G</button><button class="capacity-option" type="button" data-capacity="128">128 G</button></div>
+        
+        <div class="engraving-block"><label>Custom Laser Engraving:</label><div class="engraving-options"><button type="button" class="selected" data-engraving="Front">[Front]</button><button type="button" data-engraving="Back">[Back]</button><button type="button" data-engraving="Both">[Both]</button></div><div class="engraving-field" data-front-field><label for="front-engraving-text">Front text</label><input id="front-engraving-text" class="engraving-text" type="text" placeholder="Text for front" maxlength="60"></div><div class="engraving-field" data-back-field><label for="back-engraving-text">Back text</label><input id="back-engraving-text" class="engraving-text" type="text" placeholder="Text for back" maxlength="60"></div></div>
+        <div class="buy-row"><div class="quantity-picker"><button type="button" data-quantity="minus" aria-label="Decrease quantity">−</button><span data-quantity-value>1</span><button type="button" data-quantity="plus" aria-label="Increase quantity">+</button></div><button class="add-button" type="button" data-add-product>Add to Cart</button></div>
+        <button type="button" class="buy-button" data-buy>BUY</button>
+      </section>
+
+      <section class="product-description">
+        <div class="detail-gallery"><div class="placeholder detail-wide"></div><div class="placeholder detail-tall"></div></div>
+        <h2>Description:</h2>
+        <ul data-product-description></ul>
+        <p class="return-policy">Return Policy: Return During THree days from delivering the product</p>
+      </section>
+    </main>
+
+    <aside class="cart-view" data-cart-view role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
+      <div class="cart-top"><button class="plain-icon cart-back" type="button" aria-label="Back to shopping" data-close-cart>↶</button><a class="brand" href="#home" data-home-link><span>Gaella</span><span>Stationary</span></a><span class="plain-icon cart-mark" aria-hidden="true">🛒<b class="badge" data-cart-count>0</b></span></div>
+      <div class="cart-lines" data-cart-items></div>
+      <div class="cart-total"><strong>TOTAL COST: &nbsp;<span data-cart-total>$0.00</span></strong><small>FREE DELIVERY &nbsp;♧</small></div>
+      <button class="cart-buy" type="button" data-checkout>BUY</button>
+      <button class="clear-cart" type="button" data-clear-cart>Clear Cart</button>
+      <p class="cart-message" role="status" data-cart-message></p>
+    </aside>
+    <nav class="menu-panel" data-menu-panel aria-label="Site menu">
+      <button type="button" class="menu-close" aria-label="Close menu" data-menu-close>×</button>
+      <button type="button" data-menu-link="home">Home</button>
+      <button type="button" data-menu-link="product">Gaella Bamboo USB</button>
+      <button type="button" data-menu-link="contact">Contact us</button>
+    </nav>
+  </div>
+</body>
+</html>
