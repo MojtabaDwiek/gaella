@@ -95,3 +95,47 @@
 .engraving-field[hidden]{display:none}
 .engraving-field label{display:block;font-size:9px;color:#444;margin:0 0 3px}
 .engraving-field .engraving-text{margin-top:0}
+
+/* Local product photography and a touch friendly six frame home gallery. */
+.hero-gallery{width:100%;height:370px;overflow:hidden;border-radius:4px;background:#e8e8dc}
+.hero-gallery-track{height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab;user-select:none}
+.hero-gallery-track:active{cursor:grabbing}
+.hero-gallery-track::-webkit-scrollbar{display:none}
+.hero-gallery-track img{display:block;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.gallery-dots{gap:13px}
+.gallery-dots button{display:block;width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#aaa;cursor:pointer}
+.gallery-dots button.active{width:9px;height:9px;background:#55732c}
+.photo{display:block;object-fit:cover}
+.tree-image.photo{width:100%;height:192px;object-position:center 55%}
+.mini-placeholder.photo{object-fit:cover}
+.perfect-image.photo{object-fit:cover}
+.foundation-image.photo{object-fit:cover;object-position:center 52%}
+.product-image.photo{height:345px;width:calc(100% - 42px);margin:0 auto}
+.detail-wide.photo{width:100%;object-fit:cover;object-position:center 45%}
+.detail-tall.photo{width:100%;object-fit:cover}
+.cart-thumb{display:block;object-fit:cover;border-radius:3px}
+@media(max-width:440px){.hero-gallery{height:min(84vw,370px)}}
+
+/* Product gallery mirrors the home gallery's swipe, snap, and drag behavior. */
+.product-gallery{width:calc(100% - 42px);height:345px;margin:0 auto;overflow:hidden;border-radius:4px;background:#e8e8dc}
+.product-gallery-track{height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab;user-select:none}
+.product-gallery-track:active{cursor:grabbing}
+.product-gallery-track::-webkit-scrollbar{display:none}
+.product-gallery-track img{display:block;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.product-dots{gap:13px}
+.product-dots button{display:block;width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#aaa;cursor:pointer}
+.product-dots button.active{width:9px;height:9px;background:#55732c}
+@media(max-width:440px){.product-gallery{height:min(84vw,345px)}}
+.contact-link{color:inherit;text-decoration:none}
+.home-hero{padding-top:20px}
+.gallery-dots{height:16px}
+.cedar-icon{display:inline-block;width:25px;height:25px;margin-top:3px;fill:#55732c;vertical-align:middle}
+.cedar-icon .cedar-trunk{fill:#765436}
+.order-note{margin-top:16px}
+.order-note label{display:block;margin-bottom:6px;font-size:10px;font-weight:700}
+.order-note label span{font-weight:400;color:#666}
+.order-note textarea{display:block;width:100%;min-height:64px;resize:vertical;border:1px solid #c6c6c6;border-radius:4px;padding:8px;font:11px Arial,Helvetica,sans-serif}
+.cart-order-note{display:block;margin-top:12px;white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+.floating-whatsapp{position:fixed;z-index:30;right:max(20px,calc((100vw - 440px)/2 + 20px));bottom:max(20px,env(safe-area-inset-bottom));display:grid;width:56px;height:56px;place-items:center;border-radius:50%;background:#20c763;box-shadow:0 3px 12px #0003}
+.floating-whatsapp svg{width:34px;height:34px;fill:#fff}
+.floating-whatsapp:focus-visible{outline:3px solid #155c33;outline-offset:3px}

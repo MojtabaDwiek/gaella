@@ -1,6 +1,5 @@
-// Replace this masked example with Gaella's WhatsApp number before taking orders.
 // Use country code + number only, with no plus sign or spaces.
-const WHATSAPP_PHONE_NUMBER = "961000000000";
+const WHATSAPP_PHONE_NUMBER = "96181626360";
 
 // Change the currency symbol and locale here. The PDF masks all prices as $$$.
 const CURRENCY_SYMBOL = "$";
@@ -11,13 +10,13 @@ const PRODUCTS = [
   {
     id: "gaella-bamboo-usb",
     name: "Gaella Bamboo USB 3.0 Drive",
-    price: 18,
-    image: "design-placeholder",
+    price: 25,
+    image: "assets/p6.PNG",
     description: "High-Speed Performance: USB 3.0 for fast and smooth data transfer\nDual Interface: Type C and USB-A\nPremium Bamboo Design: High-Quality eco-friendly bamboo USB with a matching bamboo box\nPersonalized Customization: Laser engraving on bamboo with customized file content\n3 years warranty"
   }
 ];
 
-const CAPACITY_PRICES = { 32: 0, 64: 0, 128: 10 };
+const CAPACITY_PRICES = { 32: 0, 64: 3, 128: 14 };
 const cart = loadCart();
 let capacity = 32;
 let engraving = "Front";
@@ -41,6 +40,7 @@ function loadCart() {
       engraving: item.engraving || "Front",
       frontText: typeof item.frontText === "string" ? item.frontText : item.engraving === "Back" ? "" : item.engravingText || "",
       backText: typeof item.backText === "string" ? item.backText : item.engraving === "Back" ? item.engravingText || "" : "",
+      note: typeof item.note === "string" ? item.note : "",
       price: Number(item.price) || PRODUCTS[0].price
     })) : [];
   } catch {
@@ -131,16 +131,18 @@ function renderCart() {
     const frontText = item.frontText || "";
     const backText = item.backText || "";
     const hasEngravingText = frontText || backText;
+    const note = item.note || "";
+    const hasDetails = hasEngravingText || note;
     return `
-    <article class="cart-item${hasEngravingText ? " has-engraving" : ""}" data-cart-key="${escapeHTML(item.key)}">
-      <div class="placeholder cart-thumb" aria-hidden="true"></div>
+    <article class="cart-item${hasDetails ? " has-engraving" : ""}" data-cart-key="${escapeHTML(item.key)}">
+      <img class="cart-thumb" src="assets/p6.PNG" alt="Gaella bamboo USB drive">
       <div class="cart-item-info">
         <p class="cart-item-meta">Capacity: ${item.capacity} G<br>Price: ${money(item.price)}</p>
         <div class="cart-item-quantity" aria-label="Quantity for item ${index + 1}">
           <button type="button" data-action="decrease" aria-label="Decrease quantity">−</button><span>${item.quantity}</span><button type="button" data-action="increase" aria-label="Increase quantity">+</button>
         </div>
         <p class="cart-item-title">${escapeHTML(item.name)}</p>
-        ${hasEngravingText ? `<div class="cart-engraving"><span class="engraving-title">Engraving Design:</span><span class="cart-engraving-sides"><i>Front</i><i>Back</i></span><span class="cart-engraving-text"><i>${escapeHTML(frontText)}</i><i>${escapeHTML(backText)}</i></span></div>` : ""}
+        ${hasEngravingText || note ? `<div class="cart-engraving">${hasEngravingText ? `<span class="engraving-title">Engraving Design:</span><span class="cart-engraving-sides"><i>Front</i><i>Back</i></span><span class="cart-engraving-text"><i>${escapeHTML(frontText)}</i><i>${escapeHTML(backText)}</i></span>` : ""}${note ? `<span class="cart-order-note"><strong>Note:</strong> ${escapeHTML(note)}</span>` : ""}</div>` : ""}
         <button class="remove-item" type="button" data-action="remove">REMOVE FROM CART</button>
       </div>
     </article>`;
@@ -151,13 +153,14 @@ function addToCart(openAfter = false) {
   const product = PRODUCTS[0];
   const frontText = document.querySelector("#front-engraving-text").value.trim();
   const backText = document.querySelector("#back-engraving-text").value.trim();
+  const note = document.querySelector("[data-order-note]").value.trim();
   const engravingForItem = frontText && backText ? "Both" : frontText ? "Front" : backText ? "Back" : engraving;
   engraving = engravingForItem;
   updateProductPrice();
-  const key = `${product.id}-${capacity}-${engravingForItem.toLowerCase()}-${frontText.toLowerCase()}-${backText.toLowerCase()}`;
+  const key = `${product.id}-${capacity}-${engravingForItem.toLowerCase()}-${frontText.toLowerCase()}-${backText.toLowerCase()}-${note.toLowerCase()}`;
   const existing = cart.find((item) => item.key === key);
   if (existing) existing.quantity += quantity;
-  else cart.push({ key, name: product.name, price: priceFor(capacity), capacity, engraving: engravingForItem, frontText, backText, quantity });
+  else cart.push({ key, name: product.name, price: priceFor(capacity), capacity, engraving: engravingForItem, frontText, backText, note, quantity });
   saveCart();
   renderCart();
   if (openAfter) openCart();
@@ -204,6 +207,126 @@ document.querySelectorAll("[data-quantity]").forEach((button) => button.addEvent
 document.querySelector("[data-add-product]").addEventListener("click", () => addToCart());
 document.querySelector("[data-buy]").addEventListener("click", () => addToCart(true));
 
+const galleryTrack = document.querySelector("[data-gallery-track]");
+const galleryDots = [...document.querySelectorAll("[data-gallery-dot]")];
+const galleryImages = [...galleryTrack.children];
+const galleryLength = galleryImages.length;
+const galleryCopies = galleryImages.map((image) => image.cloneNode(true));
+galleryCopies.forEach((image) => { image.alt = ""; image.setAttribute("aria-hidden", "true"); image.loading = "lazy"; });
+galleryTrack.prepend(...galleryCopies.map((image) => image.cloneNode(true)));
+galleryTrack.append(...galleryCopies);
+const galleryStep = () => galleryTrack.clientWidth;
+galleryTrack.scrollLeft = galleryLength * galleryStep();
+let galleryScrollTimer;
+let galleryDrag = null;
+let galleryDragged = false;
+
+galleryDots.forEach((dot) => dot.addEventListener("click", () => {
+  const imageIndex = Number(dot.dataset.galleryDot);
+  galleryTrack.scrollTo({ left: (galleryLength + imageIndex) * galleryStep(), behavior: "smooth" });
+}));
+
+galleryTrack.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "mouse" || event.button !== 0) return;
+  galleryDrag = { x: event.clientX, left: galleryTrack.scrollLeft, pointerId: event.pointerId };
+  galleryDragged = false;
+  galleryTrack.setPointerCapture(event.pointerId);
+});
+galleryTrack.addEventListener("pointermove", (event) => {
+  if (!galleryDrag || event.pointerId !== galleryDrag.pointerId) return;
+  const delta = event.clientX - galleryDrag.x;
+  if (Math.abs(delta) > 4) galleryDragged = true;
+  if (galleryDragged) galleryTrack.scrollLeft = galleryDrag.left - delta;
+});
+const finishGalleryDrag = (event) => {
+  if (!galleryDrag || (event && event.pointerId !== galleryDrag.pointerId)) return;
+  galleryDrag = null;
+  if (galleryDragged) setTimeout(() => { galleryDragged = false; }, 0);
+};
+galleryTrack.addEventListener("pointerup", finishGalleryDrag);
+galleryTrack.addEventListener("pointercancel", finishGalleryDrag);
+galleryTrack.addEventListener("click", (event) => {
+  if (galleryDragged) { event.preventDefault(); event.stopPropagation(); }
+}, true);
+
+galleryTrack.addEventListener("scroll", () => {
+  const slide = Math.round(galleryTrack.scrollLeft / galleryStep());
+  const index = ((slide - galleryLength) % galleryLength + galleryLength) % galleryLength;
+  galleryDots.forEach((dot, dotIndex) => {
+    const active = dotIndex === index;
+    dot.classList.toggle("active", active);
+    if (active) dot.setAttribute("aria-current", "true");
+    else dot.removeAttribute("aria-current");
+  });
+  clearTimeout(galleryScrollTimer);
+  galleryScrollTimer = setTimeout(() => {
+    const currentSlide = Math.round(galleryTrack.scrollLeft / galleryStep());
+    if (currentSlide < galleryLength || currentSlide >= galleryLength * 2) {
+      const originalSlide = ((currentSlide - galleryLength) % galleryLength + galleryLength) % galleryLength;
+      galleryTrack.scrollLeft = (galleryLength + originalSlide) * galleryStep();
+    }
+  }, 120);
+}, { passive: true });
+
+const productGalleryTrack = document.querySelector("[data-product-gallery-track]");
+const productGalleryDots = [...document.querySelectorAll("[data-product-gallery-dot]")];
+const productGalleryImages = [...productGalleryTrack.children];
+const productGalleryLength = productGalleryImages.length;
+const productGalleryCopies = productGalleryImages.map((image) => image.cloneNode(true));
+productGalleryCopies.forEach((image) => { image.alt = ""; image.setAttribute("aria-hidden", "true"); image.loading = "lazy"; });
+productGalleryTrack.prepend(...productGalleryCopies.map((image) => image.cloneNode(true)));
+productGalleryTrack.append(...productGalleryCopies);
+const productGalleryStep = () => productGalleryTrack.clientWidth;
+productGalleryTrack.scrollLeft = productGalleryLength * productGalleryStep();
+let productGalleryScrollTimer;
+let productGalleryDrag = null;
+let productGalleryDragged = false;
+
+productGalleryDots.forEach((dot) => dot.addEventListener("click", () => {
+  const imageIndex = Number(dot.dataset.productGalleryDot);
+  productGalleryTrack.scrollTo({ left: (productGalleryLength + imageIndex) * productGalleryStep(), behavior: "smooth" });
+}));
+productGalleryTrack.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "mouse" || event.button !== 0) return;
+  productGalleryDrag = { x: event.clientX, left: productGalleryTrack.scrollLeft, pointerId: event.pointerId };
+  productGalleryDragged = false;
+  productGalleryTrack.setPointerCapture(event.pointerId);
+});
+productGalleryTrack.addEventListener("pointermove", (event) => {
+  if (!productGalleryDrag || event.pointerId !== productGalleryDrag.pointerId) return;
+  const delta = event.clientX - productGalleryDrag.x;
+  if (Math.abs(delta) > 4) productGalleryDragged = true;
+  if (productGalleryDragged) productGalleryTrack.scrollLeft = productGalleryDrag.left - delta;
+});
+const finishProductGalleryDrag = (event) => {
+  if (!productGalleryDrag || (event && event.pointerId !== productGalleryDrag.pointerId)) return;
+  productGalleryDrag = null;
+  if (productGalleryDragged) setTimeout(() => { productGalleryDragged = false; }, 0);
+};
+productGalleryTrack.addEventListener("pointerup", finishProductGalleryDrag);
+productGalleryTrack.addEventListener("pointercancel", finishProductGalleryDrag);
+productGalleryTrack.addEventListener("click", (event) => {
+  if (productGalleryDragged) { event.preventDefault(); event.stopPropagation(); }
+}, true);
+productGalleryTrack.addEventListener("scroll", () => {
+  const slide = Math.round(productGalleryTrack.scrollLeft / productGalleryStep());
+  const index = ((slide - productGalleryLength) % productGalleryLength + productGalleryLength) % productGalleryLength;
+  productGalleryDots.forEach((dot, dotIndex) => {
+    const active = dotIndex === index;
+    dot.classList.toggle("active", active);
+    if (active) dot.setAttribute("aria-current", "true");
+    else dot.removeAttribute("aria-current");
+  });
+  clearTimeout(productGalleryScrollTimer);
+  productGalleryScrollTimer = setTimeout(() => {
+    const currentSlide = Math.round(productGalleryTrack.scrollLeft / productGalleryStep());
+    if (currentSlide < productGalleryLength || currentSlide >= productGalleryLength * 2) {
+      const originalSlide = ((currentSlide - productGalleryLength) % productGalleryLength + productGalleryLength) % productGalleryLength;
+      productGalleryTrack.scrollLeft = (productGalleryLength + originalSlide) * productGalleryStep();
+    }
+  }, 120);
+}, { passive: true });
+
 cartItems.addEventListener("click", (event) => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
@@ -233,10 +356,10 @@ document.querySelector("[data-checkout]").addEventListener("click", () => {
   }
   const itemLines = cart.map((item) => {
     const engravingDetails = [item.frontText && `front text: ${item.frontText}`, item.backText && `back text: ${item.backText}`].filter(Boolean).join(", ");
-    return `- ${item.name} (${item.capacity} G, engraving: ${item.engraving}${engravingDetails ? `, ${engravingDetails}` : ""}) x${item.quantity} -- ${money(item.price)} each = ${money(item.price * item.quantity)}`;
+    return `- ${item.name} (${item.capacity} G, engraving: ${item.engraving}${engravingDetails ? `, ${engravingDetails}` : ""}${item.note ? `, note: ${item.note}` : ""}) x${item.quantity} -- ${money(item.price)} each = ${money(item.price * item.quantity)}`;
   });
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const orderMessage = ["Hello! I'd like to place an order:", "", ...itemLines, "", `Grand total: ${money(total)}`, "", "Please confirm availability and payment details. Thank you!"].join("\n");
+  const orderMessage = ["Hello! I'd like to place an order:", "", ...itemLines, "", `Grand total: ${money(total)}`, "", "Payment method: Whish", "phone number: +961 81 766 909", "", "Please confirm availability. Thank you!"].join("\n");
   const encodedMessage = encodeURIComponent(orderMessage);
   window.open(`https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodedMessage}`, "_blank", "noopener,noreferrer");
 });
