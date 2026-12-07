@@ -11,7 +11,7 @@ const PRODUCTS = [
     id: "gaella-bamboo-usb",
     name: "Gaella Bamboo USB 3.0 Drive",
     price: 25,
-    image: "assets/p6.PNG",
+    image: "assets/p6.jpg",
     description: "High-Speed Performance: USB 3.0 for fast and smooth data transfer\nDual Interface: Type C and USB-A\nPremium Bamboo Design: High-Quality eco-friendly bamboo USB with a matching bamboo box\nPersonalized Customization: Laser engraving on bamboo with customized file content\n3 years warranty"
   }
 ];
@@ -22,6 +22,7 @@ const cart = loadCart();
 let capacity = 32;
 let engraving = "Front";
 let quantity = 1;
+const orderFiles = new Map();
 let lastFocus = null;
 let lastScrollY = 0;
 
@@ -42,6 +43,7 @@ function loadCart() {
       frontText: typeof item.frontText === "string" ? item.frontText : item.engraving === "Back" ? "" : item.engravingText || "",
       backText: typeof item.backText === "string" ? item.backText : item.engraving === "Back" ? item.engravingText || "" : "",
       note: typeof item.note === "string" ? item.note : "",
+      fileName: typeof item.fileName === "string" ? item.fileName : "",
       price: Number(item.price) || PRODUCTS[0].price
     })) : [];
   } catch {
@@ -134,17 +136,18 @@ function renderCart() {
     const backText = item.backText || "";
     const hasEngravingText = frontText || backText;
     const note = item.note || "";
-    const hasDetails = hasEngravingText || note;
+    const fileName = item.fileName || "";
+    const hasDetails = hasEngravingText || note || fileName;
     return `
     <article class="cart-item${hasDetails ? " has-engraving" : ""}" data-cart-key="${escapeHTML(item.key)}">
-      <img class="cart-thumb" src="assets/p6.PNG" alt="Gaella bamboo USB drive">
+      <img class="cart-thumb" src="assets/p6.jpg" alt="Gaella bamboo USB drive">
       <div class="cart-item-info">
         <p class="cart-item-meta">Capacity: ${item.capacity} G<br>Price: ${money(item.price)}</p>
         <div class="cart-item-quantity" aria-label="Quantity for item ${index + 1}">
           <button type="button" data-action="decrease" aria-label="Decrease quantity">&#8722;</button><span>${item.quantity}</span><button type="button" data-action="increase" aria-label="Increase quantity">+</button>
         </div>
         <p class="cart-item-title">${escapeHTML(item.name)}</p>
-        ${hasDetails ? `<div class="cart-engraving">${hasEngravingText ? `<span class="engraving-title">Engraving Design:</span><span class="cart-engraving-sides"><i>Front</i><i>Back</i></span><span class="cart-engraving-text"><i>${escapeHTML(frontText)}</i><i>${escapeHTML(backText)}</i></span>` : ""}${note ? `<span class="cart-order-note"><strong>Note:</strong> ${escapeHTML(note)}</span>` : ""}</div>` : ""}
+        ${hasDetails ? `<div class="cart-engraving">${hasEngravingText ? `<span class="engraving-title">Engraving Design:</span><span class="cart-engraving-sides"><i>Front</i><i>Back</i></span><span class="cart-engraving-text"><i>${escapeHTML(frontText)}</i><i>${escapeHTML(backText)}</i></span>` : ""}${note ? `<span class="cart-order-note"><strong>Note:</strong> ${escapeHTML(note)}</span>` : ""}${fileName ? `<span class="cart-order-note"><strong>Attachment:</strong> ${escapeHTML(fileName)}</span>` : ""}</div>` : ""}
         <button class="remove-item" type="button" data-action="remove">REMOVE FROM CART</button>
       </div>
     </article>`;
@@ -155,18 +158,27 @@ function addToCart(openAfter = false) {
   const product = PRODUCTS[0];
   const frontText = document.querySelector("#front-engraving-text").value.trim();
   const backText = document.querySelector("#back-engraving-text").value.trim();
-  const note = document.querySelector("[data-order-note]").value.trim();  const engravingForItem = frontText && backText ? "Both" : frontText ? "Front" : backText ? "Back" : engraving;
+  const note = document.querySelector("[data-order-note]").value.trim();
+  const attachedFile = document.querySelector("[data-order-file]").files[0];
+  const engravingForItem = frontText && backText ? "Both" : frontText ? "Front" : backText ? "Back" : engraving;
   engraving = engravingForItem;
-  updateProductPrice();  const key = `${product.id}-${capacity}-${engravingForItem.toLowerCase()}-${frontText.toLowerCase()}-${backText.toLowerCase()}-${note.toLowerCase()}`;
+  updateProductPrice();
+  const fileName = attachedFile ? attachedFile.name : "";
+  if (attachedFile) orderFiles.set(fileName, attachedFile);
+  const key = `${product.id}-${capacity}-${engravingForItem.toLowerCase()}-${frontText.toLowerCase()}-${backText.toLowerCase()}-${note.toLowerCase()}-${fileName.toLowerCase()}`;
   const existing = cart.find((item) => item.key === key);
   if (existing) existing.quantity += quantity;
-  else cart.push({ key, name: product.name, price: priceFor(capacity), capacity, engraving: engravingForItem, frontText, backText, note, quantity });
+  else cart.push({ key, name: product.name, price: priceFor(capacity), capacity, engraving: engravingForItem, frontText, backText, note, fileName, quantity });
   saveCart();
   renderCart();
   if (openAfter) openCart();
 }
 
 document.querySelectorAll("[data-show-product]").forEach((button) => button.addEventListener("click", () => setView("product")));
+document.querySelector("[data-order-file]").addEventListener("change", (event) => {
+  const file = event.target.files[0];
+  document.querySelector("[data-file-name]").textContent = file ? file.name : "No file selected";
+});
 document.querySelector("[data-back]").addEventListener("click", () => setView("home"));
 document.querySelector("[data-open-cart]").addEventListener("click", openCart);
 document.querySelector("[data-close-cart]").addEventListener("click", closeCart);
@@ -356,10 +368,23 @@ document.querySelector("[data-checkout]").addEventListener("click", async () => 
   }
   const itemLines = cart.map((item) => {
     const engravingDetails = [item.frontText && `front text: ${item.frontText}`, item.backText && `back text: ${item.backText}`].filter(Boolean).join(", ");
-    return `- ${item.name} (${item.capacity} G, engraving: ${item.engraving}${engravingDetails ? `, ${engravingDetails}` : ""}${item.note ? `, note: ${item.note}` : ""}) x${item.quantity} -- ${money(item.price)} each = ${money(item.price * item.quantity)}`;
+    return `- ${item.name} (${item.capacity} G, engraving: ${item.engraving}${engravingDetails ? `, ${engravingDetails}` : ""}${item.note ? `, note: ${item.note}` : ""}${item.fileName ? `, attachment: ${item.fileName}` : ""}) x${item.quantity} -- ${money(item.price)} each = ${money(item.price * item.quantity)}`;
   });
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const orderMessage = ["Hello! I'd like to place an order:", "", ...itemLines, "", `Grand total: ${money(total)}`, "", "Payment method: Whish", "phone number: +961 81 766 909", "", "Please confirm availability. Thank you!"].join("\n");
+  const files = [...new Set(cart.map((item) => item.fileName).filter(Boolean))].map((name) => orderFiles.get(name)).filter(Boolean);
+  if (cart.some((item) => item.fileName)) {
+    if (!files.length || !navigator.share || !navigator.canShare || !navigator.canShare({ files })) {
+      cartMessage.textContent = "This browser cannot share the selected file. Try opening the site in a mobile browser with file sharing enabled.";
+      return;
+    }
+    try {
+      await navigator.share({ title: "Gaella order", text: orderMessage, files });
+    } catch (error) {
+      if (error.name !== "AbortError") cartMessage.textContent = "Could not share the file. Please try again from your device's share menu.";
+    }
+    return;
+  }
   const encodedMessage = encodeURIComponent(orderMessage);
   window.open(`https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodedMessage}`, "_blank", "noopener,noreferrer");
 });
