@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -11,9 +11,9 @@
 <body>
   <div class="storefront" id="storefront">
     <header class="topbar">
-      <button class="plain-icon menu-button" type="button" aria-label="Open menu" data-menu>☰</button>
-      <button class="plain-icon back-button" type="button" aria-label="Back to home" data-back hidden>↶</button>
-      <a class="brand" href="#home" aria-label="Gaella Stationary home"><span>Gaella</span></a>
+      <button class="plain-icon menu-button" type="button" aria-label="Open menu" data-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <button class="plain-icon back-button" type="button" aria-label="Back to home" data-back hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button>
+      <a class="brand" href="#home" aria-label="Gaella Stationary home"><img src="assets/gaella-logo.png" alt="Gaella"></a>
       <button class="plain-icon cart-button" type="button" aria-label="Open cart" data-open-cart>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/><path d="M10 10h8M14 7v6"/></svg>
         <span class="badge" data-cart-count>0</span>
@@ -22,7 +22,8 @@
 
     <main class="home-view" id="home" data-home-view>
       <section class="home-hero">
-        <h1>Sustainable Tech Built</h1>
+        <h1>Your Work<br>Deserves the Best.</h1>
+        <p class="hero-subtitle">Elevate the way you work with essentials designed for your everyday success.</p>
         <div class="hero-gallery" aria-label="Gaella product photos">
           <div class="hero-gallery-track" data-gallery-track>
             <img src="assets/p1.PNG" alt="Gaella gift set presented by a customer" loading="eager">
@@ -39,10 +40,8 @@
         <button class="pill discover-button" type="button" data-show-product>Make It Yours</button>
       </section>
 
-      <section class="benefits" aria-label="Product benefits">
-        <p><span class="benefit-icon">♙</span><strong>Premium Quality</strong></p>
-        <p><span class="benefit-icon shield">◈</span><strong>3 Years Warranty</strong></p>
-        <p><span class="benefit-icon">CE</span><strong>CE Certified</strong></p>
+      <section class="benefits" aria-label="Product benefits"><img src="assets/benefits-strip.jpeg" alt="Eco-Friendly, CE Certified, 3-Year Warranty" loading="lazy">
+        
       </section>
 
       <section class="tree-callout">
@@ -52,45 +51,49 @@
 
       <section class="discover-usb">
         <h2><span>Discover</span> Gaella USB</h2>
-        <div class="usb-description">
-          <ul>
-            <li>Suitable for all devices; Type C and USB-A</li>
-            <li>Guaranteed Data Safety</li>
-            <li>High-Speed USB 3.0</li>
-            <li>Durable and Premium</li>
-            <li>Internationally CE Certified</li>
-            <li>Sustainable and Eco-Friendly</li>
-          </ul>
-          <img class="mini-placeholder photo" src="assets/IMG_2311.PNG" alt="Bamboo Gaella USB drive" loading="lazy">
-          <img class="mini-placeholder second photo" src="assets/IMG_2308.PNG" alt="Gaella USB and bamboo presentation box" loading="lazy">
-        </div>
+        <div class="usb-photos"><img src="assets/IMG_2308.PNG" alt="Gaella bamboo USB on a green workspace" loading="lazy"><img src="assets/IMG_2311.PNG" alt="Close-up of the Gaella bamboo USB" loading="lazy"></div>
+        <div class="usb-features">
+          <p><img src="assets/feature-0.png" alt="" aria-hidden="true"><span><strong>Dual Connectivity</strong><br>USB-C &amp; USB-A</span></p>
+          <p><img src="assets/feature-1.png" alt="" aria-hidden="true"><span><strong>High-Speed Transfer</strong><br>USB 3.0 Technology</span></p>
+          <p><img src="assets/feature-2.png" alt="" aria-hidden="true"><span><strong>Reliable Storage</strong><br>Guaranteed Data Safety</span></p>
+          <p><img src="assets/feature-3.png" alt="" aria-hidden="true"><span><strong>Premium Quality</strong><br>Durable and Elegant</span></p>
+          <p><img src="assets/feature-4.png" alt="" aria-hidden="true"><span><strong>CE Certified</strong><br>International Standard</span></p>
+          <p><img src="assets/feature-5.png" alt="" aria-hidden="true"><span><strong>Eco-Friendly</strong><br>Sustainable Material</span></p>
+        </div>        <button class="section-shop" type="button" data-show-product>Shop Now <span aria-hidden="true">→</span></button>
       </section>
 
       <section class="perfect-for">
-        <img class="perfect-image photo" src="assets/IMG_2313.PNG" alt="Gaella USB held in hand" loading="lazy">
-        <div><h2><span>Perfect</span> For</h2><ul><li>Daily Use</li><li>Memorable gift</li><li>Professional &amp; Work Routine</li><li>Educational &amp; Academic Uses</li><li>Sustainability &amp; Eco Campaigns</li><li>Events and Occasions</li><li>......</li></ul></div>
-        <img class="perfect-image lower photo" src="assets/IMG_2315.PNG" alt="Gaella gift set ready to give" loading="lazy">
+        <h2><span>Perfect</span> For</h2>
+        <div class="perfect-photos"><img src="assets/IMG_2313.PNG" alt="Gaella USB held in hand" loading="lazy"><img src="assets/IMG_2315.PNG" alt="Gaella stationery gift set" loading="lazy"></div>
+        <div class="perfect-cards">
+          <p><img src="assets/perfect-0.png" alt="" aria-hidden="true"><span>Daily Use</span></p>
+          <p><img src="assets/perfect-1.png" alt="" aria-hidden="true"><span>Memorable Gift</span></p>
+          <p><img src="assets/perfect-2.png" alt="" aria-hidden="true"><span>Professional &amp;<br>Work Routine</span></p>
+          <p><img src="assets/perfect-3.png" alt="" aria-hidden="true"><span>Educational &amp;<br>Academic Uses</span></p>
+          <p><img src="assets/perfect-4.png" alt="" aria-hidden="true"><span>Sustainability &amp;<br>Eco Campaigns</span></p>
+          <p><img src="assets/perfect-5.png" alt="" aria-hidden="true"><span>Events and<br>Occasions</span></p>
+        </div>
+        <button class="section-shop" type="button" data-show-product>Shop Now <span aria-hidden="true">→</span></button>
       </section>
 
       <section class="brand-foundation">
-        <h2>Brand Foundation</h2>
-        <img class="foundation-image photo" src="assets/IMG_2328.PNG" alt="Gaella stationery gift bags" loading="lazy">
+        <h2><span>Brand</span> Foundation</h2>
+        <img class="foundation-image photo" src="assets/IMG_2328.PNG" alt="Gaella bamboo USB on a sustainable workspace" loading="lazy">
         <p>Gaella Stationery merges eco-friendly design with high-performance tech. We craft sustainable workspace tools that combine natural, biodegradable materials with reliable digital hardware to serve everyone, anywhere.</p>
       </section>
-
       <footer class="home-footer" id="contact">
         <h2>CONTACT US<br>Gaella Stationery Studio</h2>
-        <section><h3>LOCATION</h3><p>♧ &nbsp; Beirut, Lebanon</p></section>
-        <section><h3>GET IN TOUCH</h3><p>✉ &nbsp; Email: info@gaellastationery.com</p><p>♧ &nbsp; Phone: +961 81 626 360</p><p><a class="contact-link" href="https://wa.me/96181626360"><span class="whatsapp-icon">◉</span> &nbsp; WhatsApp: +961 81 626 360</a></p></section>
-        <section><h3>CONNECT WITH US</h3><p><a class="contact-link" href="https://www.instagram.com/gaellastationery?fqnt=eTRhenMwMTJ0b3lh&amp;utm_source=qr"><span class="instagram-icon">◎</span> Instagram</a> &nbsp; <a class="contact-link" href="https://www.facebook.com/share/1Gu4GwBhCq/?mibextid=wwXIfr"><span class="facebook-icon">f</span> Facebook</a> &nbsp; <span class="linkedin-icon">in</span> LinkedIn</p></section>
-        <p class="copyright">© 2026 Gaella Stationery.<br>All Rights Reserved.</p>
+        <section><h3>LOCATION</h3><p><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Beirut, Lebanon</p></section>
+        <section><h3>GET IN TOUCH</h3><p><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email: info@gaellastationery.com</p><p><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-3 2a15 15 0 0 0 5 5l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 4 5c0-1 1-2 2-2Z"/></svg>Phone: +961 81 626 360</p><p><a class="contact-link" href="https://wa.me/96181626360"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-12 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M9 8c.5 3 2 4.5 5 6"/></svg>WhatsApp: +961 81 626 360</a></p></section>
+        <section><h3>CONNECT WITH US</h3><p><a class="contact-link" href="https://www.instagram.com/gaellastationery?fqnt=eTRhenMwMTJ0b3lh&amp;utm_source=qr"><span class="instagram-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r=".8"/></svg></span> Instagram</a> &nbsp; <a class="contact-link" href="https://www.facebook.com/share/1Gu4GwBhCq/?mibextid=wwXIfr"><span class="facebook-icon">f</span> Facebook</a> &nbsp; <span class="linkedin-icon">in</span> LinkedIn</p></section>
+        <p class="copyright">&copy; 2026 Gaella Stationery.<br>All Rights Reserved.</p>
       </footer>
     </main>
 
     <main class="product-view" data-product-view hidden>
       <section class="product-summary">
         <h1 data-product-name></h1>
-        <p class="reviews">Reviews &nbsp; <span>★★★★★</span></p>
+        <p class="reviews">Reviews &nbsp; <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></p>
         <div class="product-gallery" aria-label="Gaella product photos">
           <div class="product-gallery-track" data-product-gallery-track>
             <img src="assets/m1.PNG" alt="Gaella product photo 1" loading="eager">
@@ -102,12 +105,12 @@
         <div class="dots product-dots" aria-label="Product image selection">
           <button type="button" class="active" aria-label="Show image 1" aria-current="true" data-product-gallery-dot="0"></button><button type="button" aria-label="Show image 2" data-product-gallery-dot="1"></button><button type="button" aria-label="Show image 3" data-product-gallery-dot="2"></button><button type="button" aria-label="Show image 4" data-product-gallery-dot="3"></button>
         </div>
-        <div class="price-row"><strong>Price: <span data-product-price></span></strong><small>FREE DELIVERY &nbsp;♧</small></div>
+        <div class="price-row"><strong>Price: <span class="current-price" data-product-price></span> <del data-original-price></del></strong><small>FREE DELIVERY</small></div>
         <div class="capacity-row"><strong>Capacity:</strong><button class="capacity-option selected" type="button" data-capacity="32">32 G</button><button class="capacity-option" type="button" data-capacity="64">64 G</button><button class="capacity-option" type="button" data-capacity="128">128 G</button></div>
         
         <div class="engraving-block"><label>Custom Laser Engraving:</label><div class="engraving-options"><button type="button" class="selected" data-engraving="Front">[Front]</button><button type="button" data-engraving="Back">[Back]</button><button type="button" data-engraving="Both">[Both]</button></div><div class="engraving-field" data-front-field><label for="front-engraving-text">Front text</label><input id="front-engraving-text" class="engraving-text" type="text" placeholder="Text for front" maxlength="60"></div><div class="engraving-field" data-back-field><label for="back-engraving-text">Back text</label><input id="back-engraving-text" class="engraving-text" type="text" placeholder="Text for back" maxlength="60"></div></div>
         <div class="order-note"><label for="order-note">Order note <span>(optional)</span></label><textarea id="order-note" data-order-note rows="3" maxlength="500" placeholder="Add any details for this purchase"></textarea></div>
-        <div class="buy-row"><div class="quantity-picker"><button type="button" data-quantity="minus" aria-label="Decrease quantity">−</button><span data-quantity-value>1</span><button type="button" data-quantity="plus" aria-label="Increase quantity">+</button></div><button class="add-button" type="button" data-add-product>Add to Cart</button></div>
+        <div class="buy-row"><div class="quantity-picker"><button type="button" data-quantity="minus" aria-label="Decrease quantity">&#8722;</button><span data-quantity-value>1</span><button type="button" data-quantity="plus" aria-label="Increase quantity">+</button></div><button class="add-button" type="button" data-add-product>Add to Cart</button></div>
         <button type="button" class="buy-button" data-buy>BUY</button>
       </section>
 
@@ -120,15 +123,15 @@
     </main>
 
     <aside class="cart-view" data-cart-view role="dialog" aria-modal="true" aria-label="Shopping cart" aria-hidden="true">
-      <div class="cart-top"><button class="plain-icon cart-back" type="button" aria-label="Back to shopping" data-close-cart>↶</button><a class="brand" href="#home" data-home-link><span>Gaella</span><span>Stationary</span></a><span class="plain-icon cart-mark" aria-hidden="true">🛒<b class="badge" data-cart-count>0</b></span></div>
+      <div class="cart-top"><button class="plain-icon cart-back" type="button" aria-label="Back to shopping" data-close-cart><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button><a class="brand" href="#home" data-home-link><img src="assets/gaella-logo.png" alt="Gaella"></a><span class="plain-icon cart-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/></svg><b class="badge" data-cart-count>0</b></span></div>
       <div class="cart-lines" data-cart-items></div>
-      <div class="cart-total"><strong>TOTAL COST: &nbsp;<span data-cart-total>$0.00</span></strong><small>FREE DELIVERY &nbsp;♧</small></div>
+      <div class="cart-total"><strong>TOTAL COST: &nbsp;<span data-cart-total>$0.00</span></strong><small>FREE DELIVERY</small></div>
       <button class="cart-buy" type="button" data-checkout>BUY</button>
       <button class="clear-cart" type="button" data-clear-cart>Clear Cart</button>
       <p class="cart-message" role="status" data-cart-message></p>
     </aside>
     <nav class="menu-panel" data-menu-panel aria-label="Site menu">
-      <button type="button" class="menu-close" aria-label="Close menu" data-menu-close>×</button>
+      <button type="button" class="menu-close" aria-label="Close menu" data-menu-close>&#215;</button>
       <button type="button" data-menu-link="home">Home</button>
       <button type="button" data-menu-link="product">Gaella Bamboo USB</button>
       <button type="button" data-menu-link="contact">Contact us</button>

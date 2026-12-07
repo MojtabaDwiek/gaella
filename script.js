@@ -1,4 +1,4 @@
-// Use country code + number only, with no plus sign or spaces.
+﻿// Use country code + number only, with no plus sign or spaces.
 const WHATSAPP_PHONE_NUMBER = "96181626360";
 
 // Change the currency symbol and locale here. The PDF masks all prices as $$$.
@@ -16,7 +16,8 @@ const PRODUCTS = [
   }
 ];
 
-const CAPACITY_PRICES = { 32: 0, 64: 3, 128: 14 };
+const CAPACITY_PRICES = { 32: 25, 64: 28, 128: 39 };
+const CAPACITY_ORIGINAL_PRICES = { 32: 40, 64: 45, 128: 63 };
 const cart = loadCart();
 let capacity = 32;
 let engraving = "Front";
@@ -57,7 +58,7 @@ function money(amount) {
 }
 
 function priceFor(capacityValue) {
-  return PRODUCTS[0].price + (CAPACITY_PRICES[capacityValue] || 0);
+  return CAPACITY_PRICES[capacityValue] || CAPACITY_PRICES[32];
 }
 
 function escapeHTML(value) {
@@ -106,6 +107,7 @@ function closeMenu() {
 
 function updateProductPrice() {
   document.querySelector("[data-product-price]").textContent = money(priceFor(capacity));
+  document.querySelector("[data-original-price]").textContent = money(CAPACITY_ORIGINAL_PRICES[capacity]);
   document.querySelectorAll("[data-capacity]").forEach((button) => button.classList.toggle("selected", Number(button.dataset.capacity) === capacity));
   document.querySelectorAll("[data-engraving]").forEach((button) => button.classList.toggle("selected", button.dataset.engraving === engraving));
 }
@@ -139,10 +141,10 @@ function renderCart() {
       <div class="cart-item-info">
         <p class="cart-item-meta">Capacity: ${item.capacity} G<br>Price: ${money(item.price)}</p>
         <div class="cart-item-quantity" aria-label="Quantity for item ${index + 1}">
-          <button type="button" data-action="decrease" aria-label="Decrease quantity">−</button><span>${item.quantity}</span><button type="button" data-action="increase" aria-label="Increase quantity">+</button>
+          <button type="button" data-action="decrease" aria-label="Decrease quantity">&#8722;</button><span>${item.quantity}</span><button type="button" data-action="increase" aria-label="Increase quantity">+</button>
         </div>
         <p class="cart-item-title">${escapeHTML(item.name)}</p>
-        ${hasEngravingText || note ? `<div class="cart-engraving">${hasEngravingText ? `<span class="engraving-title">Engraving Design:</span><span class="cart-engraving-sides"><i>Front</i><i>Back</i></span><span class="cart-engraving-text"><i>${escapeHTML(frontText)}</i><i>${escapeHTML(backText)}</i></span>` : ""}${note ? `<span class="cart-order-note"><strong>Note:</strong> ${escapeHTML(note)}</span>` : ""}</div>` : ""}
+        ${hasDetails ? `<div class="cart-engraving">${hasEngravingText ? `<span class="engraving-title">Engraving Design:</span><span class="cart-engraving-sides"><i>Front</i><i>Back</i></span><span class="cart-engraving-text"><i>${escapeHTML(frontText)}</i><i>${escapeHTML(backText)}</i></span>` : ""}${note ? `<span class="cart-order-note"><strong>Note:</strong> ${escapeHTML(note)}</span>` : ""}</div>` : ""}
         <button class="remove-item" type="button" data-action="remove">REMOVE FROM CART</button>
       </div>
     </article>`;
@@ -153,11 +155,9 @@ function addToCart(openAfter = false) {
   const product = PRODUCTS[0];
   const frontText = document.querySelector("#front-engraving-text").value.trim();
   const backText = document.querySelector("#back-engraving-text").value.trim();
-  const note = document.querySelector("[data-order-note]").value.trim();
-  const engravingForItem = frontText && backText ? "Both" : frontText ? "Front" : backText ? "Back" : engraving;
+  const note = document.querySelector("[data-order-note]").value.trim();  const engravingForItem = frontText && backText ? "Both" : frontText ? "Front" : backText ? "Back" : engraving;
   engraving = engravingForItem;
-  updateProductPrice();
-  const key = `${product.id}-${capacity}-${engravingForItem.toLowerCase()}-${frontText.toLowerCase()}-${backText.toLowerCase()}-${note.toLowerCase()}`;
+  updateProductPrice();  const key = `${product.id}-${capacity}-${engravingForItem.toLowerCase()}-${frontText.toLowerCase()}-${backText.toLowerCase()}-${note.toLowerCase()}`;
   const existing = cart.find((item) => item.key === key);
   if (existing) existing.quantity += quantity;
   else cart.push({ key, name: product.name, price: priceFor(capacity), capacity, engraving: engravingForItem, frontText, backText, note, quantity });
@@ -166,7 +166,7 @@ function addToCart(openAfter = false) {
   if (openAfter) openCart();
 }
 
-document.querySelector("[data-show-product]").addEventListener("click", () => setView("product"));
+document.querySelectorAll("[data-show-product]").forEach((button) => button.addEventListener("click", () => setView("product")));
 document.querySelector("[data-back]").addEventListener("click", () => setView("home"));
 document.querySelector("[data-open-cart]").addEventListener("click", openCart);
 document.querySelector("[data-close-cart]").addEventListener("click", closeCart);
@@ -349,7 +349,7 @@ document.querySelector("[data-clear-cart]").addEventListener("click", () => {
   renderCart();
 });
 
-document.querySelector("[data-checkout]").addEventListener("click", () => {
+document.querySelector("[data-checkout]").addEventListener("click", async () => {
   if (!cart.length) {
     cartMessage.textContent = "Add an item before placing your order.";
     return;
